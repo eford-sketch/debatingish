@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Debate: Philippine Annexation</title>
+    <style>
+        :root {
+            --tr-red: #b22234;
+            --mt-blue: #3c3b6e;
+            --parchment: #fdfaf3;
+            --ink: #2c2c2c;
+            --border-style: 1px solid #dcd7c9;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #e5e5e5;
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 20px 20px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: var(--ink);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--parchment);
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: var(--border-style);
+            position: relative;
+        }
+
+        /* Decorative header */
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--ink);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #555;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Debate Layout */
+        .debate-area {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .character-row {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .character-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Icons */
+        .avatar-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            flex-shrink: 0;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 4px solid #ddd;
+        }
+
+        .roosevelt-avatar { border-color: var(--tr-red); }
+        .twain-avatar { border-color: var(--mt-blue); }
+
+        /* Speech Bubbles */
+        .bubble {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: var(--border-style);
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+        }
+
+        .character-row:not(.reverse) .bubble::after {
+            left: -30px;
+            border-right-color: white;
+        }
+
+        .character-row.reverse .bubble::after {
+            right: -30px;
+            border-left-color: white;
+        }
+
+        .character-name {
+            display: block;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .tr-text { color: var(--tr-red); }
+        .mt-text { color: var(--mt-blue); }
+
+        /* Interaction Section */
+        .interaction-panel {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #2c2c2c;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        h3 {
+            margin-top: 0;
+            font-family: sans-serif;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            resize: none;
+            background: #fafafa;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .prompt-btn {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+            font-family: 'Georgia', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            color: #444;
+        }
+
+        .prompt-btn:hover {
+            background: #eee;
+            border-color: #999;
+            transform: translateX(5px);
+        }
+
+        .submit-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .submit-btn {
+            background: var(--ink);
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 650px) {
+            .character-row, .character-row.reverse {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .bubble::after { display: none; }
+            .button-grid { grid-template-columns: 1fr; }
+            .avatar-circle { width: 70px; height: 70px; font-size: 35px; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>The Great Debate</h1>
+        <div class="subtitle">Imperialism vs. Democracy in the Philippines (1900)</div>
+    </header>
+
+    <div class="debate-area">
+        <!-- Theodore Roosevelt -->
+        <div class="character-row">
+            <div class="avatar-circle roosevelt-avatar" title="Theodore Roosevelt">🥊</div>
+            <div class="bubble">
+                <span class="character-name tr-text">Theodore Roosevelt</span>
+                "Bully! We cannot shrink from the 'Strenuous Life.' To refuse the Philippines is to admit we are too weak for the world stage. We bring order to a chaotic land and secure a gateway to the commerce of the East. Would you have us behave like weaklings while Germany or Japan seizes the prize? No! We must fulfill our duty as a great civilized power!"
+            </div>
+        </div>
+
+        <!-- Mark Twain -->
+        <div class="character-row reverse">
+            <div class="avatar-circle twain-avatar" title="Mark Twain">🖋️</div>
+            <div class="bubble">
+                <span class="character-name mt-text">Mark Twain</span>
+                "I must apologize for my friend Theodore; his enthusiasm for other people’s property is often mistaken for virtue. We have gone there with a prayer in our hearts and a shotgun in our hands. How can we, who broke the chains of a King, now forge chains for a people who only wish to be free? We have bought a revolution, not a colony. We are staining our own flag."
+            </div>
+        </div>
+    </div>
+
+    <div class="interaction-panel">
+        <h3>Join the discussion from 2026:</h3>
+        <textarea id="questionBox" placeholder="Enter your question for the gentlemen..."></textarea>
+        
+        <div class="button-grid">
+            <button class="prompt-btn" onclick="setQuestion(this)">"Mr. Roosevelt, isn't it hypocritical to annex people without their consent?"</button>
+            <button class="prompt-btn" onclick="setQuestion(this)">"Mr. Twain, if we leave, won't a more predatory nation simply take the islands?"</button>
+            <button class="prompt-btn" onclick="setQuestion(this)">"Does the Declaration of Independence apply to territory outside our borders?"</button>
+            <button class="prompt-btn" onclick="setQuestion(this)">"What are the true economic benefits of this expansion for the average citizen?"</button>
+        </div>
+
+        <div class="submit-container">
+            <button class="submit-btn" onclick="handleAsk()">Ask the Debaters</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setQuestion(btn) {
+        // Remove quotes for cleaner input
+        const text = btn.innerText.replace(/^"|"$/g, '');
+        document.getElementById('questionBox').value = text;
+        document.getElementById('questionBox').focus();
+    }
+
+    function handleAsk() {
+        const question = document.getElementById('questionBox').value.trim();
+        if (!question) {
+            alert("The gentlemen are waiting for your inquiry!");
+            return;
+        }
+
+        // Mock interaction for the current environment
+        const feedback = document.createElement('div');
+        feedback.style.marginTop = '20px';
+        feedback.style.padding = '15px';
+        feedback.style.background = '#e7f3ff';
+        feedback.style.borderLeft = '4px solid #3c3b6e';
+        feedback.style.fontStyle = 'italic';
+        feedback.innerHTML = `<strong>System:</strong> Your question has been posed to the debaters. In the full interactive version, Roosevelt and Twain would now respond using historical context from their respective platforms.`;
+        
+        const panel = document.querySelector('.interaction-panel');
+        // Remove old feedback if it exists
+        const oldFeedback = panel.querySelector('div[style*="background"]');
+        if (oldFeedback) oldFeedback.remove();
+        
+        panel.appendChild(feedback);
+        document.getElementById('questionBox').value = "";
+    }
+</script>
+
+</body>
+</html>
